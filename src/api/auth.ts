@@ -14,6 +14,7 @@ export const adminAuth = {
       ? {token: 'mock-admin-token', user: {id: 'mock-admin', name: email.split('@')[0], email, role: 'admin' as const}}
       : await request<{token: string; user: AdminUser}>('/admin/auth/code/verify', {method: 'POST', body: {email, code}});
     auth.setToken(result.token);
+    auth.setUserId(result.user.id);
     return result.user;
   },
   signOut: () => auth.clear(),

@@ -1,4 +1,7 @@
-import React, {useEffect, useRef, useState} from 'react';
+import {NotificationsScreen} from './src/screens/NotificationsScreen';
+import {usePusherNotifications} from './src/realtime/usePusherNotifications';
+import {auth} from './src/api/client';
+import React, {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {Alert, BackHandler, StatusBar, StyleSheet, useColorScheme, View} from 'react-native';
 import {initialWindowMetrics, SafeAreaProvider, useSafeAreaInsets} from 'react-native-safe-area-context';
 import {TabBar, type TabItem} from './src/components/Catalog';
@@ -17,7 +20,7 @@ import {useGlass} from './src/theme/system';
 import {colors} from './src/theme/tokens';
 
 type Tab = 'Dashboard' | 'Users' | 'Courses' | 'Payments' | 'More';
-type Page = Tab | MorePage | 'User' | 'BulkSelect' | 'Invite' | 'Configure' | 'Ticket' | 'Login' | 'Verify';
+type Page = Tab | MorePage | 'Notifications' | 'User' | 'BulkSelect' | 'Invite' | 'Configure' | 'Ticket' | 'Login' | 'Verify';
 const tabs: TabItem<Tab>[] = [
   {key: 'Dashboard', label: 'Dashboard', icon: 'dashboard'},
   {key: 'Users', label: 'Users', icon: 'users'},
@@ -32,6 +35,8 @@ export default function App() {
 }
 
 function AdminApp() {
+  const notificationUserId=useSyncExternalStore(auth.subscribe,auth.getUserId,()=>undefined);
+  usePusherNotifications(notificationUserId);
   const insets = useSafeAreaInsets();
   const dark = useColorScheme() === 'dark';
   const glass = useGlass();
@@ -57,7 +62,7 @@ function AdminApp() {
     return () => sub.remove();
   });
 
-  const bell = () => nav('Audit');
+  const bell = () => nav('Notifications');
   const logout = () => Alert.alert('Log out?', 'You will need to sign in again to manage yizelearn.', [
     {text: 'Cancel', style: 'cancel'},
     {text: 'Log out', style: 'destructive', onPress: () => { adminAuth.signOut(); history.current = []; setTab('Dashboard'); setPage('Login'); }},
@@ -65,6 +70,7 @@ function AdminApp() {
 
   const screen = (() => {
     switch (page) {
+      case 'Notifications': return <NotificationsScreen onBack={back}/>;
       case 'Dashboard': return <DashboardScreen onBell={bell} onCourses={() => nav('Courses')} onSupport={() => nav('Support')} onIntegrations={() => nav('Integrations')} />;
       case 'Users': return <UsersScreen onBell={bell} onOpen={id => nav('User', id)} onSelect={id => nav('BulkSelect', id)} onInvite={() => nav('Invite')} />;
       case 'User': return <UserDetailScreen id={param} onBack={back} />;

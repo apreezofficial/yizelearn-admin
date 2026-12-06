@@ -16,9 +16,15 @@ export class ApiError extends Error {
 }
 
 let accessToken: string | null = null;
+let userId: string | undefined;
+const listeners=new Set<()=>void>();
+const changed=()=>listeners.forEach(fn=>fn());
 export const auth = {
-  setToken: (token: string | null) => { accessToken = token; },
-  clear: () => { accessToken = null; },
+  setToken: (token: string | null) => { accessToken = token; changed(); },
+  setUserId: (id:string) => {userId=id;changed();},
+  getUserId: () => userId,
+  subscribe: (fn:()=>void) => {listeners.add(fn);return()=>{listeners.delete(fn);};},
+  clear: () => { accessToken = null; userId=undefined; changed(); },
   getToken: () => accessToken,
 };
 
