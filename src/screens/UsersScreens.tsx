@@ -105,7 +105,7 @@ export function BulkSelectScreen({initial, onBack}: {initial: string; onBack: ()
       <Text style={[styles.sheetTitle, font]}>{picked.length} {picked.length === 1 ? 'user' : 'users'}</Text>
       <Row icon="role" title="Change role" chevron onPress={() => { setActionsOpen(false); setTimeout(() => setRoleOpen(true), 300); }} />
       <Row icon="mail" title="Send email" detail="Opens your announcement draft" chevron onPress={() => done('Email queued for the selected users.')} />
-      <Row icon="close" title="Suspend accounts" danger onPress={() => { haptic.warning(); setSuspended(picked, true); done(`${picked.length} accounts suspended.`); }} />
+      <Row icon="close" title="Suspend accounts" danger onPress={() => Alert.alert(`Suspend ${picked.length} accounts?`, 'Selected users will lose access until their accounts are restored.', [{text: 'Cancel', style: 'cancel'}, {text: 'Suspend accounts', style: 'destructive', onPress: () => { haptic.warning(); setSuspended(picked, true); done(`${picked.length} accounts suspended.`); }}])} />
     </Sheet>
     <RoleSheet visible={roleOpen} title="New role" onClose={() => setRoleOpen(false)} onPick={r => { setRole(picked, r); done(`${picked.length} users are now ${r}.`); }} />
   </View>;

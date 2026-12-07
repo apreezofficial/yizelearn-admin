@@ -64,7 +64,7 @@ function AdminApp() {
 
   const bell = () => nav('Notifications');
   const logout = () => Alert.alert('Log out?', 'You will need to sign in again to manage yizelearn.', [
-    {text: 'Cancel', style: 'cancel'},
+    {text: 'Stay logged in', style: 'cancel'},
     {text: 'Log out', style: 'destructive', onPress: () => { adminAuth.signOut(); history.current = []; setTab('Dashboard'); setPage('Login'); }},
   ]);
 
