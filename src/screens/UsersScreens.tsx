@@ -122,7 +122,7 @@ export function InviteScreen({onBack}: {onBack: () => void}) {
   return <View style={adminStyles.screen}>
     <TitleBar title="Invite user" onBack={onBack} />
     <ScrollView contentContainerStyle={[adminStyles.content, styles.form]} keyboardShouldPersistTaps="handled">
-      <Field label="Email address" value={email} onChangeText={setEmail} placeholder="name@example.com" keyboardType="email-address" autoCapitalize="none" autoComplete="email" autoFocus />
+      <Field label="Email address" value={email} onChangeText={setEmail} placeholder="ap@example.com" keyboardType="email-address" autoCapitalize="none" autoComplete="email" autoFocus />
       <Select label="Role" value={role} options={roles} onChange={setRoleValue} />
       <Field label="Message (optional)" value={note} onChangeText={setNote} placeholder="Add a short note" multiline />
     </ScrollView>

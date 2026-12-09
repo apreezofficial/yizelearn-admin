@@ -1,3 +1,4 @@
+import {PasteCode} from '../components/PasteCode';
 import React, {useEffect, useRef, useState} from 'react';
 import {ActivityIndicator, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputInstance} from 'react-native';
 import {adminAuth, describe, type AdminUser} from '../api/auth';
@@ -16,7 +17,7 @@ export function LoginScreen({onSent}: {onSent: (email: string) => void}) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const valid = EMAIL.test(email.trim());
-  const emailError = touched && email.trim() && !valid ? 'Enter a full email address, like name@example.com' : undefined;
+  const emailError = touched && email.trim() && !valid ? 'Enter a full email address, like ap@example.com' : undefined;
 
   const submit = async () => {
     setTouched(true);
@@ -43,7 +44,7 @@ export function LoginScreen({onSent}: {onSent: (email: string) => void}) {
       {!!error && <View style={styles.notice}><Notice tone="danger" title="We couldn't send the code" message={error} /></View>}
       <Text style={[styles.label, font]}>Email</Text>
       <TextInput value={email} onChangeText={v => { setEmail(v); setError(''); }} onBlur={() => setTouched(true)} onSubmitEditing={submit}
-        placeholder="name@example.com" placeholderTextColor={colors.muted} keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="emailAddress" returnKeyType="send" autoFocus
+        placeholder="ap@example.com" placeholderTextColor={colors.muted} keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="emailAddress" returnKeyType="send" autoFocus
         style={[styles.input, font, !!emailError && styles.inputError]} accessibilityHint={emailError} />
       {!!emailError && <Text style={[styles.fieldError, font]}>{emailError}</Text>}
       <Primary label="Send code" onPress={submit} disabled={!valid} busy={busy} />
@@ -94,9 +95,10 @@ export function VerifyScreen({email, onBack, onVerified}: {email: string; onBack
       {!!error && <View style={styles.notice}><Notice tone="danger" title="That code didn't work" message={error} /></View>}
       <Pressable onPress={() => input.current?.focus()} style={styles.codeRow} accessibilityLabel="Enter the 6-digit code">
         {Array.from({length: 6}, (_, i) => <View key={i} style={[styles.codeBox, i === code.length && styles.codeBoxActive]}><Text style={[styles.codeDigit, font]}>{code[i] ?? ''}</Text></View>)}
-        <TextInput ref={input} value={code} autoFocus maxLength={6} keyboardType="number-pad" autoComplete="sms-otp" textContentType="oneTimeCode"
+        <TextInput ref={input} value={code} autoFocus keyboardType="number-pad" autoComplete="sms-otp" textContentType="oneTimeCode"
           onChangeText={text => { const d = text.replace(/\D/g, '').slice(0, 6); setCode(d); if (d.length === 6) verify(d); }} style={styles.hidden} />
       </Pressable>
+      <PasteCode disabled={busy} onPaste={setCode}/>
       {busy && <ActivityIndicator color={colors.blue700} style={styles.spinner} />}
       <Pressable onPress={resend} disabled={wait > 0} hitSlop={10} accessibilityRole="button" accessibilityState={{disabled: wait > 0}}>
         <Text style={[styles.resend, font, wait > 0 && styles.resendWait]}>{wait > 0 ? `Resend code in ${wait}s` : 'Resend code'}</Text>
