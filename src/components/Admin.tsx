@@ -112,7 +112,7 @@ export function Select<T extends string>({label, value, options, onChange}: {lab
     <Pressable onPress={() => setOpen(true)} style={[styles.input, styles.select]} accessibilityRole="button" accessibilityLabel={`${label}, ${value}`}>
       <Text style={[styles.selectText, font]}>{value}</Text><Icon name="down" size={18} color={colors.ink} />
     </Pressable>
-    <Sheet visible={open} onClose={() => setOpen(false)}><Text style={adminStyles.section}>Choose {label.toLowerCase()}</Text><View accessibilityRole="radiogroup" style={{marginTop: 16}}>{options.map(option => <Pressable key={option} accessibilityRole="radio" accessibilityState={{checked: option === value}} onPress={() => { haptic.select(); onChange(option); }} style={[styles.input, {flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8}, option === value && {borderColor: colors.blue700, backgroundColor: colors.blue50}]}><View style={{width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, borderColor: option === value ? colors.blue700 : colors.muted, alignItems: 'center', justifyContent: 'center'}}>{option === value && <View style={{width: 10, height: 10, borderRadius: 5, backgroundColor: colors.blue700}} />}</View><Text style={styles.selectText}>{option}</Text></Pressable>)}</View><PrimaryAction label="Done" onPress={() => setOpen(false)} /></Sheet>
+    <Sheet visible={open} onClose={() => setOpen(false)}><Text style={adminStyles.section}>Choose {label.toLowerCase()}</Text><View accessibilityRole="radiogroup" style={{marginTop: 16}}>{options.map(option => <Pressable key={option} accessibilityRole="radio" accessibilityState={{checked: option === value}} onPress={() => { haptic.select(); onChange(option); setOpen(false); }} style={[styles.input, {flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8}, option === value && {borderColor: colors.blue700, backgroundColor: colors.blue50}]}><View style={{width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, borderColor: option === value ? colors.blue700 : colors.muted, alignItems: 'center', justifyContent: 'center'}}>{option === value && <View style={{width: 10, height: 10, borderRadius: 5, backgroundColor: colors.blue700}} />}</View><Text style={styles.selectText}>{option}</Text></Pressable>)}</View><PrimaryAction label="Done" onPress={() => setOpen(false)} /></Sheet>
   </View>;
 }
 
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
   avatar: {backgroundColor: colors.blue100, alignItems: 'center', justifyContent: 'center'},
   avatarText: {color: colors.blue900, fontWeight: '800'},
   search: {flexDirection: 'row', alignItems: 'center', gap: 10, height: 46, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.sandLine, backgroundColor: colors.white, paddingHorizontal: 16},
-  searchInput: {flex: 1, fontSize: type.small, color: colors.ink, paddingVertical: 0},
+  searchInput: {flex: 1, fontSize: 16, color: colors.ink, paddingVertical: 0},
   chips: {flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12, marginBottom: 6},
   chip: {height: 36, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.sandLine, backgroundColor: colors.white, justifyContent: 'center'},
   chipOn: {backgroundColor: colors.blue700, borderColor: colors.blue700},
@@ -177,12 +177,12 @@ const styles = StyleSheet.create({
   fab: {width: 56, height: 56, borderRadius: 28, backgroundColor: colors.sky, alignItems: 'center', justifyContent: 'center', shadowColor: '#17335A', shadowOpacity: 0.25, shadowRadius: 10, shadowOffset: {width: 0, height: 6}, elevation: 6},
   field: {marginBottom: 16},
   label: {fontSize: type.caption, color: colors.ink, fontWeight: '700', marginBottom: 8},
-  input: {minHeight: 52, borderRadius: radius.field, borderWidth: 1, borderColor: colors.sandLine, backgroundColor: colors.white, paddingHorizontal: 14, fontSize: type.small, color: colors.ink},
+  input: {minHeight: 52, borderRadius: radius.field, borderWidth: 1, borderColor: colors.sandLine, backgroundColor: colors.white, paddingHorizontal: 14, fontSize: 16, color: colors.ink},
   textarea: {minHeight: 96, paddingTop: 14, textAlignVertical: 'top'},
   select: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'},
-  selectText: {fontSize: type.small, color: colors.ink},
+  selectText: {fontSize: 16, color: colors.ink},
   toggleRow: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 56, borderBottomWidth: 1, borderBottomColor: colors.line},
-  toggleLabel: {fontSize: type.small, color: colors.ink, flex: 1},
+  toggleLabel: {fontSize: 16, color: colors.ink, flex: 1},
   track: {width: 46, height: 28, borderRadius: 14, justifyContent: 'center'},
   knob: {width: 24, height: 24, borderRadius: 12, backgroundColor: '#FFFFFF', shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 2, shadowOffset: {width: 0, height: 1}, elevation: 2},
   box: {width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, borderColor: colors.muted, alignItems: 'center', justifyContent: 'center'},

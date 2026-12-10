@@ -2,8 +2,8 @@ import {Appearance, DynamicColorIOS, Platform, type ColorValue} from 'react-nati
 
 const light = {
   cotton: '#FBFBF9',
-  cream: '#FFF9F1',
-  barBg: '#F6F1E9',
+  cream: '#FDF8F1',
+  barBg: '#F7F6FA',
   sand: '#F4EFE7',
   sandLine: '#DCD5CA',
   blue50: '#EFF5FC',
